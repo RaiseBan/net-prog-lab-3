@@ -7,6 +7,8 @@ workflow:
 
 stages:
   - build
+  - test
+
 
 build:
   stage: build
@@ -16,3 +18,14 @@ build:
     when: always
     reports:
       junit: results/TEST-build.xml
+
+tests:
+  stage: test
+  needs: ["build"]
+  script:
+    - bash tests
+  artifacts:
+    when: always
+    reports:
+      junit: results/TEST-tests.xml
+
