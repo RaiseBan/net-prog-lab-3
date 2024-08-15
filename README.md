@@ -1,39 +1,177 @@
-# Commentator
+#HW3 Comment System
 
-You need to develop a simple version of the commenting system
+In the third lab, you need to implement a simple version of the commenting system using client-server interaction
 
-## Server
+##Client
+![image](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![image](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
+![image](https://img.shields.io/badge/JavaScript-323330?style=for-the-badge&logo=javascript&logoColor=F7DF1E)
 
-Should be able to save a new comment to the systems and return all created comments. To save comments, you can use structures that store information in-memory.
 
-It is also necessary to implement the validation of the correct format of the comment model: the comment author and comment fields must not be empty, the comment author field is no more than 100 characters long, the comment field is no more than 1000 characters long. In case of unsuccessful validation, return 400 Bad Request.
 
- - The list of comments is received via the http-protocol by the **GET** method at url: /*allComments*, the received data is a list of pairs \{author, comment\}
- - A new comment is added via the http-protocol using the **POST** method at url: /*addComment*, data: \{author, comment\}
+It is necessary to implement the client part of the application using technologies: *React / Typescript / Javascript*
 
-## Client
 
-The client must implement:
+The client application can be divided into three parts shown in the screenshot:
 
- 1. A form for viewing all comments, which will update the content asynchronously in real time (without reloading the page). You can implement a timer update (with timeout 1000ms), and redraw the component only if the list of received comments differs from the displayed one.
- 2. The form for entering a new comment should contain:
-    - field for entering username - *required field*, maximum field length **100 characters**
-    - field for entering a comment - *required field*, the maximum length of the field is **1000 charactersa**
-    - button - send, by clicking on which, it is necessary to validate the fields: username and comment, and in case of successful validation, send an asynchronous request to the server with a new comment. In case of unsuccessful validation, display a message.
+![alt text](./screenshots/screen-0.png)
 
-If the server returned an error, you must log this message.
+##1. The top block
+Top block with comments, sorted in order **from oldest comments to newest**
 
-# Publish Results
- - In this repository, you need to develop in the development branch
- - After you decide that the task is ready, you need to create a merge request in the master branch. You need to add one of the course teachers to reviewers
- - Further communication, code review, testing will take place through this merge request
- - All corrections of comments should go through one merge request. **No need to create separate merge requests after each fix.**
- - After the merge request is approved and merged in the master, the task is considered completed
 
-# Pipeline
-After creating a merge request, a pipeline will appear in your branch consisting of 3 stages **build**, **tidy**, **test**.
- - **build** - checking the build of the project under different compilers clang++/g++
- - **tidy** - static analyzer and style guide compliance check
- - **test** - integration tests that check the performance of your project
+>The comment block must be updated every 1 second.
 
-In addition to pipeline stages, merge request will display tests and their execution results. For dropped tests, you can see the detailed reason for the falls. Detailed information about the gitlab pipeline can be found [here](https://docs.gitlab.com/ee/ci/pipelines/)
+It is necessary to execute a GET request at the URL *"/allComments"* with a timing of 1 second.
+
+>Don't forget to close the connection when the component is unmounted!
+
+##2. The middle block
+The middle block consists of two fields:
+- `author`
+- `comment`
+
+> The author field is required and limited to 100 characters.
+
+> The comment field is required and limited to 1000 characters.
+
+If the field is not filled in, then after clicking on the “Submit” button,
+the message `The field must be filled in`
+should appear at the bottom of the field
+
+
+If the maximum number of characters in the field `author` is exceeded,
+then after clicking on the *“Submit”* button,
+the message `The maximum field length is 100 characters`
+should appear at the bottom of the field.
+
+If the maximum number of characters in the field `comment` is exceeded,
+then after clicking on the *“Submit”* button,
+the message `The maximum field length is 1000 characters`
+should appear at the bottom of the field.
+
+You can find the exact wording in the file `./src/helper.ts`
+
+###Examples:
+![alt text](./screenshots/screen-1.png)
+![alt text](./screenshots/screen-2.png)
+![alt text](./screenshots/screen-3.png)
+
+>Each input field `must` be given an identifier as follows:
+
+#### Author: `"data-testid": "author-field"`
+#### Comment: `"data-testid": "comment-field"`
+
+###Example:
+```typescript
+<input data-testid="author-field" />
+```
+
+If you use `Material UI (MUI)` then an example of setting identifiers is as follows
+
+```typescript
+<TextField inputProps={{"data-testid": "author-field"}} />
+```
+
+##3. Bottom block:
+
+The bottom block consists of a submit button
+
+
+When you click on the "Submit" button, the form is validated
+- If the form is filled in incorrectly, you must show the messages described in paragraph 2
+- if the form is filled in correctly, you must generate a request to the server and send it using the POST method to the URL *"/addComment"*
+
+>The submit button must have an identifier
+
+#### Submit button: `"data-testid": "submit-button"`
+
+```typescript
+<Button data-testid="submit-button">Send</Button>
+```
+
+
+##Building
+
+In the project directory, you can run:
+
+### `npm install`
+
+To download dependencies and libraries
+
+### `npm start`
+
+To run the app
+It'll be open [http://localhost:3000](http://localhost:3000) to view it in the browser (*port 3000 will be used by default*)
+
+The page will reload if you make edits.\
+You will also see any lint errors in the console.
+
+##Test
+
+
+There are several tests in the `App.test.tsx` file.
+To run them, enter the command:
+
+### `npm test`
+
+>Be sure to test your code with these tests before submitting
+
+
+
+##Server
+![image](https://img.shields.io/badge/Spring-6DB33F?style=for-the-badge&logo=spring&logoColor=white)
+![image](https://img.shields.io/badge/Kotlin-B125EA?style=for-the-badge&logo=kotlin&logoColor=white)
+
+It is necessary to implement the server part of the application using technologies: Spring / Kotlin / Java
+
+
+You need to implement `CommentController` with the following requests:
+
+>- */allComments* --  **GET** request, must return list of comments (type `CommentModel[]`)
+
+>- */addComment* -- **POST** request, if the new comment (type `CommentModel`)
+   > is valid must generate and add identification to the comment and save it,
+   > otherwise return error
+
+The CommentModel mustn't be changed
+```kotlin
+export interface CommentModel {
+    id?: string;
+    author: string;
+    comment: string;
+}
+```
+
+###Comment requires:
+```
+- author isn't empty
+- comment isn't empty
+- author length isn't more than 100 symbols
+- comment length isn't more than 1000 symbols
+```
+
+###Request codes:
+```
+- Comment is valid: Request status 200
+- Comment is invalid: Request status 400
+```
+
+##Building
+
+build without tests: `gradle build -x test`
+
+
+build with tests: `gradle build`
+
+##Test
+
+
+There are several tests in the `src/test/kotlin/com/example/back/AppTest` file
+To run them, enter the command:
+
+### `gradle test`
+
+>Be sure to test your code with these tests before submitting
+
+
