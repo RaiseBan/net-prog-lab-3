@@ -7,7 +7,8 @@ workflow:
 
 stages:
   - build
-  - test
+  - basic_tests
+  - extended_tests
 
 
 build:
@@ -20,8 +21,8 @@ build:
       junit: results/TEST-build.xml
 
 back_tests:
-  stage: test
-  needs: ["build"]
+  stage: basic_tests
+  needs: ["basic_tests"]
   script:
     - bash stage_back_tests
   artifacts:
@@ -30,8 +31,8 @@ back_tests:
       junit: results/TEST-tests.xml
 
 front_tests_1:
-  stage: test
-  needs: ["build"]
+  stage: basic_tests
+  needs: ["basic_tests"]
   script:
     - bash stage_front_tests_1
   artifacts:
@@ -40,8 +41,8 @@ front_tests_1:
       junit: results/TEST-tests.xml
 
 front_tests_2:
-  stage: test
-  needs: ["build", "front_tests_1"]
+  stage: extended_tests
+  needs: ["build", "basic_tests"]
   script:
     - bash stage_front_tests_2
   artifacts:
