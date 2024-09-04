@@ -1,8 +1,8 @@
-#HW3 Comment System
+# HW3 Comment System
 
 In the third lab, you need to implement a simple version of the commenting system using client-server interaction
 
-##Client
+## Client
 ![image](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![image](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
 ![image](https://img.shields.io/badge/JavaScript-323330?style=for-the-badge&logo=javascript&logoColor=F7DF1E)
@@ -16,7 +16,7 @@ The client application can be divided into three parts shown in the screenshot:
 
 ![alt text](./screenshots/screen-0.png)
 
-##1. The top block
+## 1. The top block
 Top block with comments, sorted in order **from oldest comments to newest**
 
 
@@ -26,7 +26,7 @@ It is necessary to execute a GET request at the URL *"/allComments"* with a timi
 
 >Don't forget to close the connection when the component is unmounted!
 
-##2. The middle block
+## 2. The middle block
 The middle block consists of two fields:
 - `author`
 - `comment`
@@ -52,7 +52,7 @@ should appear at the bottom of the field.
 
 You can find the exact wording in the file `./src/helper.ts`
 
-###Examples:
+### Examples:
 ![alt text](./screenshots/screen-1.png)
 ![alt text](./screenshots/screen-2.png)
 ![alt text](./screenshots/screen-3.png)
@@ -62,7 +62,7 @@ You can find the exact wording in the file `./src/helper.ts`
 #### Author: `"data-testid": "author-field"`
 #### Comment: `"data-testid": "comment-field"`
 
-###Example:
+### Example:
 ```typescript
 <input data-testid="author-field" />
 ```
@@ -73,7 +73,7 @@ If you use `Material UI (MUI)` then an example of setting identifiers is as foll
 <TextField inputProps={{"data-testid": "author-field"}} />
 ```
 
-##3. Bottom block:
+## 3. Bottom block:
 
 The bottom block consists of a submit button
 
@@ -91,7 +91,7 @@ When you click on the "Submit" button, the form is validated
 ```
 
 
-##Building
+## Building
 
 In the project directory, you can run:
 
@@ -107,7 +107,7 @@ It'll be open [http://localhost:3000](http://localhost:3000) to view it in the b
 The page will reload if you make edits.\
 You will also see any lint errors in the console.
 
-##Test
+## Test
 
 
 There are several tests in the `App.test.tsx` file.
@@ -119,7 +119,7 @@ To run them, enter the command:
 
 
 
-##Server
+## Server
 ![image](https://img.shields.io/badge/Spring-6DB33F?style=for-the-badge&logo=spring&logoColor=white)
 ![image](https://img.shields.io/badge/Kotlin-B125EA?style=for-the-badge&logo=kotlin&logoColor=white)
 
@@ -143,7 +143,7 @@ export interface CommentModel {
 }
 ```
 
-###Comment requires:
+### Comment requires:
 ```
 - author isn't empty
 - comment isn't empty
@@ -151,20 +151,20 @@ export interface CommentModel {
 - comment length isn't more than 1000 symbols
 ```
 
-###Request codes:
+### Request codes:
 ```
 - Comment is valid: Request status 200
 - Comment is invalid: Request status 400
 ```
 
-##Building
+## Building
 
 build without tests: `gradle build -x test`
 
 
 build with tests: `gradle build`
 
-##Test
+## Test
 
 
 There are several tests in the `src/test/kotlin/com/example/back/AppTest` file
