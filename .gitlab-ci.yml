@@ -22,7 +22,7 @@ build:
 
 back_tests:
   stage: basic_tests
-  needs: ["basic_tests"]
+  needs: ["build"]
   script:
     - bash stage_back_tests
   artifacts:
@@ -32,7 +32,7 @@ back_tests:
 
 front_tests_1:
   stage: basic_tests
-  needs: ["basic_tests"]
+  needs: ["build"]
   script:
     - bash stage_front_tests_1
   artifacts:
