@@ -28,7 +28,7 @@ back_tests:
   artifacts:
     when: always
     reports:
-      junit: back/build/test-results/TEST-com.example.back.BackTests.xml
+      junit: back/build/test-results/test/TEST-com.example.back.BackTests.xml
 
 front_tests_1:
   stage: basic_tests
