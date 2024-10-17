@@ -3,6 +3,7 @@
 In the third lab, you need to implement a simple version of the commenting system using client-server interaction
 
 ## Client
+> ###❗️npm version must be 10.\*.\*
 ![image](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![image](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
 ![image](https://img.shields.io/badge/JavaScript-323330?style=for-the-badge&logo=javascript&logoColor=F7DF1E)
@@ -120,6 +121,7 @@ To run them, enter the command:
 
 
 ## Server
+> ###️❗gradle version must be 6.\*.\*
 ![image](https://img.shields.io/badge/Spring-6DB33F?style=for-the-badge&logo=spring&logoColor=white)
 ![image](https://img.shields.io/badge/Kotlin-B125EA?style=for-the-badge&logo=kotlin&logoColor=white)
 
